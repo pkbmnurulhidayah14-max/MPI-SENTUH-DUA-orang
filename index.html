@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+<title>Tes Multi Touch PID</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #102844;
+  color: white;
+  margin: 0;
+}
+.container {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+}
+.player {
+  flex: 1;
+  height: 65vh;
+  border-radius: 20px;
+  background: #2878ba;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+}
+.player:nth-child(2) {
+  background: #168b77;
+}
+.score {
+  font-size: 65px;
+  font-weight: bold;
+}
+button {
+  font-size: 24px;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+<h1>TES MULTI-TOUCH PID</h1>
+<div class="container">
+  <div class="player" id="p1">
+    <h2>PEMAIN 1</h2>
+    <div class="score" id="s1">0</div>
+    <p>Sentuh dan tahan</p>
+  </div>
+  <div class="player" id="p2">
+    <h2>PEMAIN 2</h2>
+    <div class="score" id="s2">0</div>
+    <p>Sentuh dan tahan</p>
+  </div>
+</div>
+<script>
+let scores = [0, 0];
+let active = new Set();
+
+function setup(id, index) {
+  const area = document.getElementById(id);
+  area.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    active.add(e.pointerId);
+    scores[index]++;
+    document.getElementById(
+      "s" + (index + 1)
+    ).textContent = scores[index];
+    area.setPointerCapture(e.pointerId);
+    area.querySelector("p").textContent =
+      "Sedang disentuh: " + active.size;
+  });
+
+  function release(e) {
+    active.delete(e.pointerId);
+    area.querySelector("p").textContent =
+      "Sentuh dan tahan";
+  }
+  area.addEventListener("pointerup", release);
+  area.addEventListener("pointercancel", release);
+}
+
+setup("p1", 0);
+setup("p2", 1);
+</script>
+</body>
+</html>
